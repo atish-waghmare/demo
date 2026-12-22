@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AttendX - Smart Attendance System</title>
+    <style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{min-height:100vh;background:linear-gradient(135deg,#f4efff,#e8dcff);display:flex;justify-content:center;align-items:center;padding:25px;color:#292044}
+.container{width:100%;max-width:900px;background:#fff;padding:40px;border-radius:22px;box-shadow:0 12px 35px rgba(83,54,145,.12)}
+header{text-align:center;margin-bottom:35px}
+.logo{font-size:38px;font-weight:800;color:#6039b5;letter-spacing:-1px}
+.logo span{color:#a17be9}
+header p{color:#817795;margin-top:5px;font-size:14px}
+.screen{text-align:center}
+.hidden{display:none!important}
+h1{font-size:30px;color:#35205e;margin-bottom:10px}
+.subtitle{color:#817795;margin-bottom:30px;font-size:15px}
+h3{margin-bottom:25px;color:#51416f;font-size:18px}
+.role-container{display:flex;justify-content:center;gap:25px;flex-wrap:wrap}
+.role-card{background:#faf8ff;border:1px solid #e9e0fa;border-radius:18px;padding:30px 22px;width:300px;transition:.3s}
+.role-card:hover{transform:translateY(-5px);box-shadow:0 10px 25px rgba(91,56,160,.12)}
+.role-icon{font-size:45px;margin-bottom:15px}
+.role-card h2{color:#51308e;margin-bottom:10px}
+.role-card p{color:#817795;font-size:14px;line-height:1.6;margin-bottom:22px}
+button{background:#7047c4;color:#fff;border:none;border-radius:9px;padding:13px 18px;font-size:14px;font-weight:600;cursor:pointer;transition:.3s}
+button:hover{background:#54329c}
+.role-card button{width:100%}
+form{max-width:420px;margin:0 auto;text-align:left}
+label{display:block;margin:15px 0 7px;color:#51416f;font-size:14px;font-weight:600}
+input{width:100%;padding:13px;border:1px solid #ded5ed;border-radius:9px;outline:none;font-size:14px;background:#fcfbff}
+input:focus{border-color:#8059ce;box-shadow:0 0 0 3px rgba(128,89,206,.1)}
+form button{width:100%;margin-top:25px}
+.login-link{margin-top:25px;color:#817795;font-size:14px}
+a{color:#7047c4;font-weight:600;text-decoration:none}
+a:hover{text-decoration:underline}
+.back-button{background:#eee8f8;color:#593c91;margin-top:20px}
+.back-button:hover{background:#e2d8f5}
+footer{text-align:center;margin-top:40px;color:#a098ad;font-size:12px}
+@media(max-width:600px){.container{padding:25px 18px}h1{font-size:24px}.role-card{width:100%}}
+</style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <div class="logo">Attend<span>X</span></div>
+            <p>Smart Attendance Management System</p>
+        </header>
+
+        <!-- Welcome Section -->
+        <section id="welcomeSection" class="screen">
+
+            <h1>Welcome to AttendX!</h1>
+            <p class="subtitle">
+                Simplifying attendance with smart face recognition.
+            </p>
+
+            <h3>Choose your registration type</h3>
+
+            <div class="role-container">
+
+                <div class="role-card">
+                    <div class="role-icon">🎓</div>
+                    <h2>Student</h2>
+                    <p>Register as a student to manage your attendance.</p>
+                    <button onclick="showRegister('student')">
+                        Student Registration
+                    </button>
+                </div>
+
+                <div class="role-card">
+                    <div class="role-icon">👩‍🏫</div>
+                    <h2>Teacher</h2>
+                    <p>Register as a teacher to manage student attendance.</p>
+                    <button onclick="showRegister('teacher')">
+                        Teacher Registration
+                    </button>
+                </div>
+
+            </div>
+
+            <p class="login-link">
+                Already registered?
+                <a href="#" onclick="showLogin(); return false;">Login here</a>
+            </p>
+
+        </section>
+
+        <!-- Registration Section -->
+        <section id="registerSection" class="screen hidden">
+
+            <h1 id="registerTitle">Create Account</h1>
+            <p class="subtitle">Enter your details to register.</p>
+
+            <form id="registerForm">
+
+                <input type="hidden" id="userRole">
+
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" pattern=".*\S.*" placeholder="Enter your full name" required>
+
+                <div id="studentFields">
+                    <label for="rollNumber">Roll Number</label>
+                    <input type="text" id="rollNumber" pattern=".*\S.*" placeholder="Enter roll number">
+
+                    <label for="studentDepartment">Department</label>
+                    <input type="text" id="studentDepartment" pattern=".*\S.*" placeholder="Enter department">
+                </div>
+
+                <div id="teacherFields" class="hidden">
+                    <label for="teacherId">Teacher ID</label>
+                    <input type="text" id="teacherId" pattern=".*\S.*" placeholder="Enter teacher ID">
+
+                    <label for="teacherDepartment">Department</label>
+                    <input type="text" id="teacherDepartment" pattern=".*\S.*" placeholder="Enter department">
+                </div>
+
+                <label for="registerEmail">Email Address</label>
+                <input type="email" id="registerEmail" placeholder="Enter email" required>
+
+                <label for="registerPassword">Password</label>
+                <input type="password" id="registerPassword" minlength="6" placeholder="Create password (min 6 characters)" required>
+
+                <button type="submit">Create Account</button>
+
+            </form>
+
+            <p class="login-link">
+                Already have an account?
+                <a href="#" onclick="showLogin(); return false;">Login</a>
+            </p>
+
+            <button class="back-button" onclick="showWelcome()">
+                ← Back
+            </button>
+
+        </section>
+
+        <!-- Login Section -->
+        <section id="loginSection" class="screen hidden">
+
+            <h1>Welcome Back!</h1>
+            <p class="subtitle">Login to continue to AttendX.</p>
+
+            <form id="loginForm">
+
+                <label for="loginEmail">Email Address</label>
+                <input type="email" id="loginEmail" placeholder="Enter email" required>
+
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter password" required>
+
+                <button type="submit">Login</button>
+
+            </form>
+
+            <p class="login-link">
+                New to AttendX?
+                <a href="#" onclick="showWelcome(); return false;">Register here</a>
+            </p>
+
+        </section>
+
+        <footer>
+            © 2026 AttendX | Smart Attendance System
+        </footer>
+
+    </div>
+
+    <script>
+// Get all sections
+const welcomeSection = document.getElementById("welcomeSection");
+const registerSection = document.getElementById("registerSection");
+const loginSection = document.getElementById("loginSection");
+const registerForm = document.getElementById("registerForm");
+const loginForm = document.getElementById("loginForm");
+
+// Safe storage: does not crash if storage is blocked or the data is damaged
+let memoryUsers = [];
+
+function getUsers() {
+    try {
+        const saved = JSON.parse(localStorage.getItem("attendXUsers"));
+        return Array.isArray(saved) ? saved : memoryUsers;
+    } catch (error) {
+        return memoryUsers;
+    }
+}
+
+function saveUsers(users) {
+    memoryUsers = users;
+    try {
+        localStorage.setItem("attendXUsers", JSON.stringify(users));
+    } catch (error) {
+        console.warn("Storage unavailable; data lasts until the page is closed.");
+    }
+}
+
+function showScreen(screen) {
+    [welcomeSection, registerSection, loginSection].forEach(
+        section => section.classList.toggle("hidden", section !== screen)
+    );
+}
+
+// Show welcome page
+function showWelcome() {
+    showScreen(welcomeSection);
+}
+
+// Show registration page
+function showRegister(role) {
+    registerForm.reset(); // clear details typed for the other role
+    showScreen(registerSection);
+
+    document.getElementById("userRole").value = role;
+    document.getElementById("registerTitle").textContent =
+        role === "student" ? "Student Registration" : "Teacher Registration";
+
+    document.getElementById("studentFields").classList.toggle("hidden", role !== "student");
+    document.getElementById("teacherFields").classList.toggle("hidden", role !== "teacher");
+
+    document.getElementById("rollNumber").required = role === "student";
+    document.getElementById("studentDepartment").required = role === "student";
+    document.getElementById("teacherId").required = role === "teacher";
+    document.getElementById("teacherDepartment").required = role === "teacher";
+}
+
+// Show login page
+function showLogin() {
+    showScreen(loginSection);
+}
+
+// Save registration (temporary browser storage for UI demonstration)
+registerForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const value = id => document.getElementById(id).value.trim();
+    const role = document.getElementById("userRole").value;
+
+    const user = {
+        name: value("fullName"),
+        role: role,
+        email: value("registerEmail"),
+        password: document.getElementById("registerPassword").value
+    };
+
+    if (role === "student") {
+        user.rollNumber = value("rollNumber");
+        user.department = value("studentDepartment");
+    } else {
+        user.teacherId = value("teacherId");
+        user.department = value("teacherDepartment");
+    }
+
+    const users = getUsers();
+
+    if (users.some(u => u.email.toLowerCase() === user.email.toLowerCase())) {
+        alert("This email is already registered. Please login.");
+        document.getElementById("loginEmail").value = user.email;
+        showLogin();
+        return;
+    }
+
+    const idKey = role === "student" ? "rollNumber" : "teacherId";
+    if (users.some(u => u.role === role && String(u[idKey]).toLowerCase() === user[idKey].toLowerCase())) {
+        alert((role === "student" ? "This roll number" : "This teacher ID") + " is already registered.");
+        return;
+    }
+
+    saveUsers([...users, user]);
+    alert("Registration successful! Please login.");
+
+    registerForm.reset();
+    document.getElementById("loginEmail").value = user.email;
+    showLogin();
+});
+
+// Login functionality (temporary UI demonstration)
+loginForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    const user = getUsers().find(
+        u => u.email.toLowerCase() === email.toLowerCase() && u.password === password
+    );
+
+    if (!user) {
+        alert("Invalid email or password. Please try again.");
+        return;
+    }
+
+    // Do not keep the password in the logged-in record
+    const { password: _, ...safeUser } = user;
+    try {
+        localStorage.setItem("attendXLoggedInUser", JSON.stringify(safeUser));
+    } catch (error) {
+        console.warn("Storage unavailable.");
+    }
+
+    alert("Welcome to AttendX, " + user.name + "!");
+    loginForm.reset();
+
+    // Dashboard will be connected in the next development step
+});
+</script>
+
+</body>
+</html>
